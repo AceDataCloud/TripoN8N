@@ -1,0 +1,81 @@
+{
+  "id": "r4W8aP3tQ7cN2jK5",
+  "name": "Recover Tripo jobs by Ace Trace ID",
+  "active": false,
+  "nodes": [
+    {
+      "id": "465b719b-1270-4d15-9c55-74dcb5ec00e1",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "02175e47-ac2b-4b35-8bd1-c4a6345c61cc",
+      "name": "Existing Ace Trace IDs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"traceIds\": [\"replace-with-existing-ace-trace-id\"]\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9d952832-4f2d-49d5-9545-0869b0a7f4e3",
+      "name": "Read original Tripo jobs by trace",
+      "type": "@acedatacloud/n8n-nodes-tripo.tripo",
+      "typeVersion": 1,
+      "position": [
+        540,
+        0
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "getMany",
+        "lookup": "trace_id",
+        "traceIds": "={{ JSON.stringify($json.traceIds.map(traceId => traceId.trim()).filter((traceId, index, values) => values.indexOf(traceId) === index)) }}"
+      },
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Existing Ace Trace IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existing Ace Trace IDs": {
+      "main": [
+        [
+          {
+            "node": "Read original Tripo jobs by trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

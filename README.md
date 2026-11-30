@@ -25,6 +25,8 @@ Confirm the key can access [Tripo 3D](https://platform.acedata.cloud/documents/t
 
 Each submission sends one asynchronous request per input item and returns the API's `task_id`. Set an optional HTTPS callback URL or poll **Task → Get** with that ID. A task is complete when `response.success` is a boolean. On success, use `response.data` for model download URLs, optional preview images, or rig-check results. A failed task contains `response.error`. Get Many keeps the original response with ordered `items`, including `null` for missing records, and `count`. Prices and available models are listed on the [Tripo service page](https://platform.acedata.cloud/documents/tripo).
 
+Import [Recover Tripo jobs by Ace Trace ID](examples/recover-tripo-jobs-by-trace.json) if you kept a request’s Ace Trace ID and need to recover the original job. The inactive template removes duplicate trace IDs and sends one **Task → Get Many** request. Replace the sample IDs with your own existing Trace IDs and select your Tripo credential. The response preserves input order and returns `null` for missing records. The workflow performs a task lookup without creating a new model.
+
 Import [Query existing task](examples/query-existing-task.json) to retrieve a result. [Generate and wait](examples/generate-and-wait.json) submits one billable generation per input item and polls that task for up to 30 minutes. Select your credential on each Tripo node before running a workflow.
 
 ## Development
